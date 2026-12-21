@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- Instances of `Innmind\BlackBox\Property::any()` must be pure
+
 ## 7.0.1 - 2026-07-03
 
 ### Changed
