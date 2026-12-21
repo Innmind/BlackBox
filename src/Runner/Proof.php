@@ -91,16 +91,17 @@ final class Proof
         string $property,
         Set $systemUnderTest,
     ): self {
-        /** @var Set<Property> */
         $propertySet = ([$property, 'any'])();
+        /** @psalm-suppress UnanalyzedCode Don't know why */
+        $given = Set::tuple(
+            $propertySet,
+            $systemUnderTest,
+        );
 
         return self::of(
             Name::of($property),
-            Given::of(Set::tuple(
-                $propertySet,
-                $systemUnderTest,
-            )),
-            static function($assert, Property $property, callable $factory) {
+            Given::of($given),
+            static function(Assert $assert, Property $property, callable $factory) {
                 /** @var object */
                 $sut = $factory();
                 $assert->debug('systemUnderTest', $sut);
@@ -118,7 +119,7 @@ final class Proof
      * @internal
      * @psalm-pure
      *
-     * @param Set<Properties> $properties
+     * @param Set<Properties<object>> $properties
      * @param Set<callable(): object> $systemUnderTest
      */
     public static function properties(

@@ -13,14 +13,15 @@ use Innmind\BlackBox\{
 };
 
 /**
- * @implements Provider<Ensure>
+ * @template I of object
+ * @implements Provider<Ensure<I>>
  */
 final class Properties implements Provider
 {
     /**
      * @psalm-mutation-free
      *
-     * @param Set<Concrete>|Provider<Concrete> $properties
+     * @param Set<Concrete<I>>|Provider<Concrete<I>> $properties
      */
     private function __construct(private Set|Provider $properties)
     {
@@ -29,11 +30,14 @@ final class Properties implements Provider
     /**
      * @internal
      * @psalm-pure
+     * @template A of object
      *
      * @no-named-arguments
      *
-     * @param Set<Concrete>|Provider<Concrete> $first
-     * @param Set<Concrete>|Provider<Concrete> $properties
+     * @param Set<Concrete<A>>|Provider<Concrete<A>> $first
+     * @param Set<Concrete<A>>|Provider<Concrete<A>> $properties
+     *
+     * @return self<A>
      */
     #[\NoDiscard]
     public static function any(Set|Provider $first, Set|Provider ...$properties): self
@@ -50,7 +54,7 @@ final class Properties implements Provider
      *
      * @param int<1, max> $max
      *
-     * @return Set<Ensure>
+     * @return Set<Ensure<I>>
      */
     #[\NoDiscard]
     public function atMost(int $max): Set
@@ -63,7 +67,7 @@ final class Properties implements Provider
      *
      * @param int<1, max> $size
      *
-     * @return Set<Ensure>
+     * @return Set<Ensure<I>>
      */
     #[\NoDiscard]
     public function take(int $size): Set
@@ -74,9 +78,9 @@ final class Properties implements Provider
     /**
      * @psalm-mutation-free
      *
-     * @param callable(Ensure): bool $predicate
+     * @param callable(Ensure<I>): bool $predicate
      *
-     * @return Set<Ensure>
+     * @return Set<Ensure<I>>
      */
     #[\NoDiscard]
     public function filter(callable $predicate): Set
@@ -87,9 +91,9 @@ final class Properties implements Provider
     /**
      * @psalm-mutation-free
      *
-     * @param callable(Ensure): bool $predicate
+     * @param callable(Ensure<I>): bool $predicate
      *
-     * @return Set<Ensure>
+     * @return Set<Ensure<I>>
      */
     #[\NoDiscard]
     public function exclude(callable $predicate): Set
@@ -102,7 +106,7 @@ final class Properties implements Provider
      *
      * @template V
      *
-     * @param callable(Ensure): V $map
+     * @param callable(Ensure<I>): V $map
      *
      * @return Set<V>
      */
@@ -117,7 +121,7 @@ final class Properties implements Provider
      *
      * @template V
      *
-     * @param callable(Seed<Ensure>): (Set<V>|Provider<V>) $map
+     * @param callable(Seed<Ensure<I>>): (Set<V>|Provider<V>) $map
      *
      * @return Set<V>
      */
@@ -134,7 +138,7 @@ final class Properties implements Provider
      *
      * @param Set<R>|Provider<R> $right
      *
-     * @return Set<array{Ensure, R}>
+     * @return Set<array{Ensure<I>, R}>
      */
     #[\NoDiscard]
     public function zip(Set|Provider $right): Set
@@ -145,7 +149,7 @@ final class Properties implements Provider
     /**
      * @psalm-mutation-free
      *
-     * @return Set<?Ensure>
+     * @return Set<?Ensure<I>>
      */
     #[\NoDiscard]
     public function nullable(): Set
@@ -156,7 +160,7 @@ final class Properties implements Provider
     /**
      * @psalm-mutation-free
      *
-     * @return Set<Ensure>
+     * @return Set<Ensure<I>>
      */
     #[\NoDiscard]
     public function randomize(): Set
@@ -167,7 +171,7 @@ final class Properties implements Provider
     /**
      * @throws EmptySet When no value can be generated
      *
-     * @return iterable<Ensure>
+     * @return iterable<Ensure<I>>
      */
     #[\NoDiscard]
     public function enumerate(): iterable
@@ -178,7 +182,7 @@ final class Properties implements Provider
     /**
      * @psalm-mutation-free
      *
-     * @return Set<Ensure>
+     * @return Set<Ensure<I>>
      */
     #[\Override]
     #[\NoDiscard]
@@ -192,11 +196,11 @@ final class Properties implements Provider
      *
      * @param int<1, max> $max
      *
-     * @return Set<Ensure>
+     * @return Set<Ensure<I>>
      */
     private function ensure(int $max): Set
     {
-        /** @var Set<non-empty-list<Concrete>> */
+        /** @var Set<non-empty-list<Concrete<I>>> */
         $sequences = Set::sequence($this->properties)->between(1, $max);
 
         return $sequences->map(

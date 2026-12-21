@@ -30,6 +30,8 @@ final class Map
     /**
      * @internal
      * @psalm-pure
+     *
+     * @return self<mixed>
      */
     public static function noop(): self
     {

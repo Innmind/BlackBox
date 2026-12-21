@@ -31,6 +31,11 @@ final class Proof
 
     /**
      * @no-named-arguments
+     * @template A
+     * @template B
+     *
+     * @param Set<A>|Provider<A> $first
+     * @param Set<B>|Provider<B> $rest
      */
     public function given(Set|Provider $first, Set|Provider ...$rest): Proof\Given
     {

@@ -27,9 +27,9 @@ enum Shrinker implements Value\Shrinker
     }
 
     /**
-     * @param Value<array{Value, Value}> $value
+     * @param Value<array{Value<*>, Value<*>}> $value
      *
-     * @return ?Value<array{Value, Value}>
+     * @return ?Value<array{Value<*>, Value<*>}>
      */
     private function shrinkLeft(Value $value): ?Value
     {
@@ -64,9 +64,9 @@ enum Shrinker implements Value\Shrinker
     }
 
     /**
-     * @param Value<array{Value, Value}> $value
+     * @param Value<array{Value<*>, Value<*>}> $value
      *
-     * @return ?Value<array{Value, Value}>
+     * @return ?Value<array{Value<*>, Value<*>}>
      */
     private function shrinkRight(Value $value): ?Value
     {

@@ -8,6 +8,7 @@ use Innmind\BlackBox\{
     PHPUnit\Framework\Attributes\DataProvider,
     PHPUnit\Framework\Attributes\Group,
     Tag,
+    Runner,
 };
 
 final class Load
@@ -23,8 +24,11 @@ final class Load
     ) {
     }
 
+    /**
+     * @return \Generator<Runner\Proof>
+     */
     #[\NoDiscard]
-    public function __invoke()
+    public function __invoke(): \Generator
     {
         $files = new \RecursiveIteratorIterator(
             new \RecursiveDirectoryIterator($this->path),
@@ -115,6 +119,9 @@ final class Load
         return new self($path, Tag::of(...));
     }
 
+    /**
+     * @return \Generator<Runner\Proof>
+     */
     #[\NoDiscard]
     public static function testsAt(string $path): \Generator
     {
