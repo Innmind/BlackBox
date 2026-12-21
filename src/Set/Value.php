@@ -19,6 +19,7 @@ final class Value
      * @psalm-mutation-free
      *
      * @param Map<T> $map
+     * @param ?Shrinker<*> $shrink
      * @param \Closure(mixed): bool $predicate
      * @param T $unwrapped
      */
@@ -52,6 +53,8 @@ final class Value
     }
 
     /**
+     * @param Shrinker<*> $shrink
+     *
      * @return self<T>
      */
     public function shrinkWith(Shrinker $shrink): self
@@ -195,6 +198,7 @@ final class Value
             return null;
         }
 
+        /** @psalm-suppress MixedArgumentTypeCoercion */
         return ($this->shrink)($this)?->default($this->withoutShrinking());
     }
 

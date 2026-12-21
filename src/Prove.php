@@ -62,9 +62,10 @@ final class Prove
 
     /**
      * @psalm-pure
+     * @template A of object
      *
      * @param non-empty-string $name
-     * @param Set<Properties>|Provider<Properties> $properties
+     * @param Set<Properties<A>>|Provider<Properties<A>> $properties
      * @param Set<callable(): object>|Provider<callable(): object> $systemUnderTest
      */
     public function properties(

@@ -75,9 +75,15 @@ final class Set
      * @psalm-pure
      *
      * @template A
+     * @template B
+     * @template C
+     * @template D
      * @no-named-arguments
      *
      * @param callable(mixed...): A $aggregate It must be a pure function (no randomness, no side effects)
+     * @param self<B>|Provider<B> $first
+     * @param self<C>|Provider<C> $second
+     * @param self<D>|Provider<D> $rest
      *
      * @return self<A>
      */
@@ -203,11 +209,14 @@ final class Set
 
     /**
      * @psalm-pure
+     * @template I of object
      *
      * @no-named-arguments
      *
-     * @param self<Property>|Provider<Property> $first
-     * @param self<Property>|Provider<Property> $properties
+     * @param self<Property<I>>|Provider<Property<I>> $first
+     * @param self<Property<I>>|Provider<Property<I>> $properties
+     *
+     * @return Provider\Properties<I>
      */
     #[\NoDiscard]
     public static function properties(self|Provider $first, self|Provider ...$properties): Provider\Properties
@@ -232,6 +241,7 @@ final class Set
     #[\NoDiscard]
     public static function email(): self
     {
+        /** @psalm-suppress NamedArgumentNotAllowed */
         $letter = static fn(string ...$extra): self => self::of(
             ...\range('a', 'z'),
             ...\range('A', 'Z'),

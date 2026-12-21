@@ -52,7 +52,7 @@ final class Load
 
             /** @var \SplFileInfo $file */
             foreach ($files as $path => $file) {
-                if ($file->isFile() && \is_string($path)) {
+                if ($file->isFile()) {
                     yield from $load($prove, $path);
                 }
             }

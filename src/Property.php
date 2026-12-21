@@ -11,6 +11,8 @@ use Innmind\BlackBox\Runner\Assert;
 interface Property
 {
     /**
+     * @psalm-pure
+     *
      * @return Set<static>|Set\Provider<static>
      */
     public static function any(): Set|Set\Provider;

@@ -58,6 +58,7 @@ final class Expected
     {
         $this->stats->incrementAssertions();
 
+        /** @psalm-suppress LooseEqualityComparison */
         if ($this->value != $value) {
             throw Failure::of(Comparison::of(
                 $this->value,
