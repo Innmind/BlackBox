@@ -2,7 +2,11 @@
     "name": "innmind/black-box",
     "type": "library",
     "description": "Test library",
-    "keywords": ["test", "fixtures", "property based testing"],
+    "keywords": [
+        "test",
+        "fixtures",
+        "property based testing"
+    ],
     "homepage": "http://github.com/Innmind/BlackBox",
     "license": "MIT",
     "authors": [
